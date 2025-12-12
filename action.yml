@@ -49,7 +49,7 @@ runs:
         echo "CACHE_KEY=${{ runner.os }}-snapshots-${JOB_HASH}" >> $GITHUB_ENV
     - name: "Restore cache snapshots database"
       id: cache-db
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v5
       with:
         path: "${{ env.SNAPSHOTS_DB }}"
         key: "${{ env.CACHE_KEY }}"
@@ -66,7 +66,7 @@ runs:
       run: |
         webchanges --config ${{ env.CONFIG_PATH }} --jobs ${{ env.JOBS_PATH }} --hooks ${{ env.HOOKS_PATH }} --database ${{ env.SNAPSHOTS_DB }}
     - name: "Cache snapshots database"
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v5
       with:
         path: "${{ env.SNAPSHOTS_DB }}"
         key: "${{ env.CACHE_KEY }}"
